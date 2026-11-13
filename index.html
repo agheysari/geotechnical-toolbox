@@ -122,16 +122,39 @@
       color: var(--primary);
       margin-bottom: 6px;
     }
+    /* category colours, matching the site (components/icons/ToolFlatIcons.tsx, CATEGORY_LITERALS) */
+    .card-tag { display: inline-flex; align-items: center; gap: 6px; }
+    .card-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+    .card-tag.cat-foundations { color: #3832a5; }
+    .card-tag.cat-foundations::before { background: #4f46e5; }
+    .card-tag.cat-gis { color: #8a1b98; }
+    .card-tag.cat-gis::before { background: #c026d3; }
+    .card-tag.cat-in-situ { color: #0a6b62; }
+    .card-tag.cat-in-situ::before { background: #0d9488; }
+    .card-tag.cat-lab { color: #046c4c; }
+    .card-tag.cat-lab::before { background: #059669; }
+    .card-tag.cat-pavement { color: #916303; }
+    .card-tag.cat-pavement::before { background: #ca8a04; }
+    .card-tag.cat-reference { color: #066880; }
+    .card-tag.cat-reference::before { background: #0891b2; }
+    .card-tag.cat-retaining { color: #a83f09; }
+    .card-tag.cat-retaining::before { background: #ea580c; }
+    .card-tag.cat-rock { color: #3f3c38; }
+    .card-tag.cat-rock::before { background: #57534e; }
+    .card-tag.cat-settlement { color: #015f8f; }
+    .card-tag.cat-settlement::before { background: #0284c7; }
+    .card-tag.cat-stress { color: #592aaa; }
+    .card-tag.cat-stress::before { background: #7c3aed; }
     .card h2 {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 12px;
       font-size: 1.15rem;
       font-weight: 700;
       margin-bottom: 8px;
       color: #0f172a;
     }
-    .card h2 .tool-icon { flex: none; border-radius: 7px; }
+    .card h2 .tool-icon { flex: none; border-radius: 10px; }
     .card p {
       font-size: 13px;
       color: var(--text-muted);
@@ -249,304 +272,304 @@
   <main class="grid" id="toolsGrid">
     <a href="unit_converter.html" class="card" data-title="unit converter kpa psf tsf ksf kn/m3 pcf hydraulic conductivity permeability darcy cv consolidation subgrade modulus pci slope imperial metric">
       <div>
-        <div class="card-tag">Units &amp; Reference</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#ecfeff"></rect><rect x="8" y="40" width="48" height="13" rx="2" fill="#a5f3fc" stroke="#0891b2" stroke-width="1.75"></rect><path d="M14 40V45M20 40V48M26 40V45M32 40V48M38 40V45M44 40V48M50 40V45" stroke="#0891b2" stroke-width="1.75"></path><path d="M12 16L50 16M46.2 18.4L50 16L46.2 13.6" stroke="#0891b2" stroke-width="2.75"></path><path d="M52 28L14 28M17.8 25.6L14 28L17.8 30.4" stroke="#22d3ee" stroke-width="2.75"></path></svg> Geotechnical Unit Converter</h2>
+        <div class="card-tag cat-reference">Units &amp; Reference</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#ecfeff"></rect><rect x="8" y="40" width="48" height="13" rx="2" fill="#a5f3fc" stroke="#0891b2" stroke-width="1.75"></rect><path d="M14 40V45M20 40V48M26 40V45M32 40V48M38 40V45M44 40V48M50 40V45" stroke="#0891b2" stroke-width="1.75"></path><path d="M12 16L50 16M46.2 18.4L50 16L46.2 13.6" stroke="#0891b2" stroke-width="2.75"></path><path d="M52 28L14 28M17.8 25.6L14 28L17.8 30.4" stroke="#22d3ee" stroke-width="2.75"></path></svg> Geotechnical Unit Converter</h2>
         <p>Pressure (kPa, psf, tsf), unit weight (kN/m³, pcf), hydraulic conductivity, cv, force, moment, subgrade modulus, flow, slope and more, between SI and US units.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="flexible_pavement.html" class="card" data-title="flexible pavement design aashto 1993 structural number sn esal">
       <div>
-        <div class="card-tag">Pavement Design</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fefce8"></rect><rect x="8" y="26" width="48" height="6" fill="#334155"></rect><rect x="8" y="32" width="48" height="8" fill="#fef08a"></rect><rect x="8" y="40" width="48" height="7" fill="#eadcbc"></rect><path d="M8 47H56V53A3 3 0 0 1 53 56H11A3 3 0 0 1 8 53Z" fill="#d6bf8f"></path><path d="M28 32L19 55M36 32L45 55" stroke="#ca8a04" stroke-width="1.75" stroke-dasharray="3 2.5"></path><circle cx="32" cy="16" r="8" fill="#334155"></circle><circle cx="32" cy="16" r="3" fill="#ffffff"></circle></svg> AASHTO 1993 Pavement</h2>
+        <div class="card-tag cat-pavement">Pavement Design</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fefce8"></rect><rect x="8" y="26" width="48" height="6" fill="#334155"></rect><rect x="8" y="32" width="48" height="8" fill="#fef08a"></rect><rect x="8" y="40" width="48" height="7" fill="#eadcbc"></rect><path d="M8 47H56V53A3 3 0 0 1 53 56H11A3 3 0 0 1 8 53Z" fill="#d6bf8f"></path><path d="M28 32L19 55M36 32L45 55" stroke="#ca8a04" stroke-width="1.75" stroke-dasharray="3 2.5"></path><circle cx="32" cy="16" r="8" fill="#334155"></circle><circle cx="32" cy="16" r="3" fill="#ffffff"></circle></svg> AASHTO 1993 Pavement</h2>
         <p>Empirical method for flexible pavement design to calculate required structural number (SN) and layer thicknesses.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="rigid_pavement.html" class="card" data-title="rigid pavement design aashto 1993 concrete slab thickness esal">
       <div>
-        <div class="card-tag">Pavement Design</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fefce8"></rect><rect x="8" y="26" width="22" height="11" rx="1.5" fill="#fef08a" stroke="#ca8a04" stroke-width="2"></rect><rect x="34" y="26" width="22" height="11" rx="1.5" fill="#fef08a" stroke="#ca8a04" stroke-width="2"></rect><path d="M23 31.5H41" stroke="#334155" stroke-width="2.75"></path><rect x="8" y="39" width="48" height="7" fill="#eadcbc"></rect><path d="M8 46H56V53A3 3 0 0 1 53 56H11A3 3 0 0 1 8 53Z" fill="#d6bf8f"></path><path d="M19 6L19 22M16.6 18.2L19 22L21.4 18.2" stroke="#dc2626" stroke-width="2.75"></path></svg> Rigid Pavement</h2>
+        <div class="card-tag cat-pavement">Pavement Design</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fefce8"></rect><rect x="8" y="26" width="22" height="11" rx="1.5" fill="#fef08a" stroke="#ca8a04" stroke-width="2"></rect><rect x="34" y="26" width="22" height="11" rx="1.5" fill="#fef08a" stroke="#ca8a04" stroke-width="2"></rect><path d="M23 31.5H41" stroke="#334155" stroke-width="2.75"></path><rect x="8" y="39" width="48" height="7" fill="#eadcbc"></rect><path d="M8 46H56V53A3 3 0 0 1 53 56H11A3 3 0 0 1 8 53Z" fill="#d6bf8f"></path><path d="M19 6L19 22M16.6 18.2L19 22L21.4 18.2" stroke="#dc2626" stroke-width="2.75"></path></svg> Rigid Pavement</h2>
         <p>Calculate the required concrete slab thickness (D) according to the AASHTO 1993 rigid pavement design guide.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="esal_calculator.html" class="card" data-title="esal calculator equivalent single axle load traffic aadt growth rate">
       <div>
-        <div class="card-tag">Pavement Design</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fefce8"></rect><rect x="9" y="22" width="27" height="16" rx="2" fill="#ca8a04"></rect><path d="M36 27H45L51 33V38H36Z" fill="#eab308"></path><rect x="39" y="29.5" width="5" height="3.5" rx="0.5" fill="#ffffff"></rect><path d="M8 46H56" stroke="#334155" stroke-width="2"></path><path d="M10 52H17M24 52H31M38 52H45M51 52H54" stroke="#ca8a04" stroke-width="2.25"></path><circle cx="17" cy="40" r="4.5" fill="#334155" stroke="#ffffff" stroke-width="1.5"></circle><circle cx="29" cy="40" r="4.5" fill="#334155" stroke="#ffffff" stroke-width="1.5"></circle><circle cx="45" cy="40" r="4.5" fill="#334155" stroke="#ffffff" stroke-width="1.5"></circle></svg> ESAL Calculator</h2>
+        <div class="card-tag cat-pavement">Pavement Design</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fefce8"></rect><rect x="9" y="22" width="27" height="16" rx="2" fill="#ca8a04"></rect><path d="M36 27H45L51 33V38H36Z" fill="#eab308"></path><rect x="39" y="29.5" width="5" height="3.5" rx="0.5" fill="#ffffff"></rect><path d="M8 46H56" stroke="#334155" stroke-width="2"></path><path d="M10 52H17M24 52H31M38 52H45M51 52H54" stroke="#ca8a04" stroke-width="2.25"></path><circle cx="17" cy="40" r="4.5" fill="#334155" stroke="#ffffff" stroke-width="1.5"></circle><circle cx="29" cy="40" r="4.5" fill="#334155" stroke="#ffffff" stroke-width="1.5"></circle><circle cx="45" cy="40" r="4.5" fill="#334155" stroke="#ffffff" stroke-width="1.5"></circle></svg> ESAL Calculator</h2>
         <p>Estimate cumulative traffic loading (W18) over a pavement design life using AASHTO traffic growth methodologies.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="consolidation_calculator.html" class="card" data-title="1d consolidation settlement terzaghi overconsolidation secondary compression">
       <div>
-        <div class="card-tag">Settlement</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f0f9ff"></rect><rect x="8" y="20" width="48" height="8" fill="#eadcbc"></rect><rect x="8" y="28" width="48" height="18" fill="#d6bf8f"></rect><path d="M8 46H56V53A3 3 0 0 1 53 56H11A3 3 0 0 1 8 53Z" fill="#eadcbc"></path><rect x="13" y="14" width="38" height="6" rx="1.5" fill="#0284c7"></rect><path d="M20 3L20 11M17.6 7.2L20 11L22.4 7.2" stroke="#dc2626" stroke-width="2"></path><path d="M32 3L32 11M29.6 7.2L32 11L34.4 7.2" stroke="#dc2626" stroke-width="2"></path><path d="M44 3L44 11M41.6 7.2L44 11L46.4 7.2" stroke="#dc2626" stroke-width="2"></path><path d="M24 41L24 31M26.4 34.8L24 31L21.6 34.8" stroke="#0ea5e9" stroke-width="2.25"></path><path d="M40 33L40 43M37.6 39.2L40 43L42.4 39.2" stroke="#0ea5e9" stroke-width="2.25"></path></svg> 1D Consolidation Settlement</h2>
+        <div class="card-tag cat-settlement">Settlement</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f0f9ff"></rect><rect x="8" y="20" width="48" height="8" fill="#eadcbc"></rect><rect x="8" y="28" width="48" height="18" fill="#d6bf8f"></rect><path d="M8 46H56V53A3 3 0 0 1 53 56H11A3 3 0 0 1 8 53Z" fill="#eadcbc"></path><rect x="13" y="14" width="38" height="6" rx="1.5" fill="#0284c7"></rect><path d="M20 3L20 11M17.6 7.2L20 11L22.4 7.2" stroke="#dc2626" stroke-width="2"></path><path d="M32 3L32 11M29.6 7.2L32 11L34.4 7.2" stroke="#dc2626" stroke-width="2"></path><path d="M44 3L44 11M41.6 7.2L44 11L46.4 7.2" stroke="#dc2626" stroke-width="2"></path><path d="M24 41L24 31M26.4 34.8L24 31L21.6 34.8" stroke="#0ea5e9" stroke-width="2.25"></path><path d="M40 33L40 43M37.6 39.2L40 43L42.4 39.2" stroke="#0ea5e9" stroke-width="2.25"></path></svg> 1D Consolidation Settlement</h2>
         <p>Primary consolidation settlement for normally consolidated (NC) and overconsolidated (OC) soils with secondary compression.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="retaining_wall_stability.html" class="card" data-title="retaining wall stability sliding overturning eccentricity bearing pressure">
       <div>
-        <div class="card-tag">Retaining Walls</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fff7ed"></rect><rect x="28" y="14" width="28" height="42" rx="3" fill="#eadcbc"></rect><rect x="8" y="42" width="20" height="14" rx="3" fill="#eadcbc"></rect><rect x="22" y="12" width="7" height="33" fill="#ea580c"></rect><rect x="12" y="44" width="34" height="6" rx="1" fill="#ea580c"></rect><path d="M9 37C8 28 12 21 19 17" stroke="#dc2626" stroke-width="2.5"></path><path d="M19 17L14.7 17.2M19 17L17.4 20.9" stroke="#dc2626" stroke-width="2.5"></path></svg> Cantilever Wall Stability</h2>
+        <div class="card-tag cat-retaining">Retaining Walls</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fff7ed"></rect><rect x="28" y="14" width="28" height="42" rx="3" fill="#eadcbc"></rect><rect x="8" y="42" width="20" height="14" rx="3" fill="#eadcbc"></rect><rect x="22" y="12" width="7" height="33" fill="#ea580c"></rect><rect x="12" y="44" width="34" height="6" rx="1" fill="#ea580c"></rect><path d="M9 37C8 28 12 21 19 17" stroke="#dc2626" stroke-width="2.5"></path><path d="M19 17L14.7 17.2M19 17L17.4 20.9" stroke="#dc2626" stroke-width="2.5"></path></svg> Cantilever Wall Stability</h2>
         <p>Analyzes sliding, overturning, eccentricity, middle-third check, and base contact pressure distributions for cantilever retaining walls.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="sheet_pile_wall.html" class="card" data-title="sheet pile wall cantilever anchored embedment depth free earth fixed earth blum bending moment anchor force section modulus">
       <div>
-        <div class="card-tag">Retaining Walls</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fff7ed"></rect><rect x="32" y="16" width="24" height="40" rx="3" fill="#eadcbc"></rect><rect x="8" y="36" width="24" height="20" rx="3" fill="#eadcbc"></rect><path d="M32 9L29 15L32 21L29 27L32 33L29 39L32 45L29 51L31 56" stroke="#ea580c" stroke-width="3.5"></path><path d="M32 23H49" stroke="#334155" stroke-width="2.25"></path><rect x="49" y="18" width="4.5" height="10" rx="1" fill="#334155"></rect></svg> Sheet Pile Wall Design</h2>
+        <div class="card-tag cat-retaining">Retaining Walls</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fff7ed"></rect><rect x="32" y="16" width="24" height="40" rx="3" fill="#eadcbc"></rect><rect x="8" y="36" width="24" height="20" rx="3" fill="#eadcbc"></rect><path d="M32 9L29 15L32 21L29 27L32 33L29 39L32 45L29 51L31 56" stroke="#ea580c" stroke-width="3.5"></path><path d="M32 23H49" stroke="#334155" stroke-width="2.25"></path><rect x="49" y="18" width="4.5" height="10" rx="1" fill="#334155"></rect></svg> Sheet Pile Wall Design</h2>
         <p>Embedment depth, maximum bending moment and anchor force for cantilever and anchored sheet pile walls (free and fixed earth support) in layered soil with water.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="cpt_soil_classification.html" class="card" data-title="cpt soil behavior type sbt robertson 1990 2016 su friction angle">
       <div>
-        <div class="card-tag">Lab & Soil Mechanics</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#ecfdf5"></rect><path d="M12 10V28A18 18 0 0 0 30 10Z" fill="#a7f3d0"></path><path d="M12 38A28 28 0 0 0 40 10M12 48A38 38 0 0 0 50 10" stroke="#34d399" stroke-width="2"></path><path d="M12 10V52H56" stroke="#334155" stroke-width="2"></path><circle cx="22" cy="21" r="2.6" fill="#059669"></circle><circle cx="31" cy="30" r="2.6" fill="#059669"></circle><circle cx="37" cy="24" r="2.6" fill="#059669"></circle><circle cx="44" cy="36" r="2.6" fill="#059669"></circle><circle cx="38" cy="44" r="2.6" fill="#059669"></circle></svg> CPT Soil Behavior Type (SBT)</h2>
+        <div class="card-tag cat-lab">Lab & Soil Mechanics</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#ecfdf5"></rect><path d="M12 10V28A18 18 0 0 0 30 10Z" fill="#a7f3d0"></path><path d="M12 38A28 28 0 0 0 40 10M12 48A38 38 0 0 0 50 10" stroke="#34d399" stroke-width="2"></path><path d="M12 10V52H56" stroke="#334155" stroke-width="2"></path><circle cx="22" cy="21" r="2.6" fill="#059669"></circle><circle cx="31" cy="30" r="2.6" fill="#059669"></circle><circle cx="37" cy="24" r="2.6" fill="#059669"></circle><circle cx="44" cy="36" r="2.6" fill="#059669"></circle><circle cx="38" cy="44" r="2.6" fill="#059669"></circle></svg> CPT Soil Behavior Type (SBT)</h2>
         <p>Robertson (1990/2016) CPT classification from cone resistance (qc), sleeve friction (fs), and pore pressure (u2) with live SBT charts.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="csv_to_kml.html" class="card" data-title="csv to kml borehole coordinates placemarks google earth">
       <div>
-        <div class="card-tag">GIS & Spatial</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fdf4ff"></rect><rect x="8" y="14" width="24" height="34" rx="2" fill="#ffffff" stroke="#334155" stroke-width="2"></rect><path d="M8 23H32M8 31.5H32M8 40H32M18 14V48" stroke="#e879f9" stroke-width="1.5"></path><path d="M34 31L41 31M38 32.8L41 31L38 29.2" stroke="#c026d3" stroke-width="2.5"></path><path d="M49 17C44 17 41 21 41 25C41 31 49 40 49 40S57 31 57 25C57 21 54 17 49 17Z" fill="#c026d3"></path><circle cx="49" cy="25" r="3" fill="#ffffff"></circle></svg> CSV to KML Placemark Converter</h2>
+        <div class="card-tag cat-gis">GIS & Spatial</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fdf4ff"></rect><rect x="8" y="14" width="24" height="34" rx="2" fill="#ffffff" stroke="#334155" stroke-width="2"></rect><path d="M8 23H32M8 31.5H32M8 40H32M18 14V48" stroke="#e879f9" stroke-width="1.5"></path><path d="M34 31L41 31M38 32.8L41 31L38 29.2" stroke="#c026d3" stroke-width="2.5"></path><path d="M49 17C44 17 41 21 41 25C41 31 49 40 49 40S57 31 57 25C57 21 54 17 49 17Z" fill="#c026d3"></path><circle cx="49" cy="25" r="3" fill="#ffffff"></circle></svg> CSV to KML Placemark Converter</h2>
         <p>Transforms tabular borehole and survey CSV files into styled Google Earth KML placemark files with custom field matching.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="geometry_simplifier.html" class="card" data-title="geometry simplifier douglas peucker vertex reduction geojson kml">
       <div>
-        <div class="card-tag">GIS & Spatial</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fdf4ff"></rect><path d="M12 26L18 16L24 20L30 13L38 18L44 12L52 24L49 34L54 42L44 50L36 46L28 52L20 46L12 40L15 32Z" stroke="#e879f9" stroke-width="1.5" stroke-dasharray="2.5 2"></path><path d="M12 26L30 13L52 24L44 50L20 46Z" fill="#f5d0fe" fill-opacity="0.6" stroke="#c026d3" stroke-width="2.75"></path><circle cx="12" cy="26" r="3" fill="#c026d3"></circle><circle cx="30" cy="13" r="3" fill="#c026d3"></circle><circle cx="52" cy="24" r="3" fill="#c026d3"></circle><circle cx="44" cy="50" r="3" fill="#c026d3"></circle><circle cx="20" cy="46" r="3" fill="#c026d3"></circle></svg> Geometry Simplifier & Optimizer</h2>
+        <div class="card-tag cat-gis">GIS & Spatial</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fdf4ff"></rect><path d="M12 26L18 16L24 20L30 13L38 18L44 12L52 24L49 34L54 42L44 50L36 46L28 52L20 46L12 40L15 32Z" stroke="#e879f9" stroke-width="1.5" stroke-dasharray="2.5 2"></path><path d="M12 26L30 13L52 24L44 50L20 46Z" fill="#f5d0fe" fill-opacity="0.6" stroke="#c026d3" stroke-width="2.75"></path><circle cx="12" cy="26" r="3" fill="#c026d3"></circle><circle cx="30" cy="13" r="3" fill="#c026d3"></circle><circle cx="52" cy="24" r="3" fill="#c026d3"></circle><circle cx="44" cy="50" r="3" fill="#c026d3"></circle><circle cx="20" cy="46" r="3" fill="#c026d3"></circle></svg> Geometry Simplifier & Optimizer</h2>
         <p>Reduces vertex count and file size of heavy spatial datasets using Douglas-Peucker optimization with interactive map comparison.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="hoek_brown_criterion.html" class="card" data-title="hoek brown criterion rock mass failure envelope mohr coulomb erm">
       <div>
-        <div class="card-tag">Rock Engineering</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f5f5f4"></rect><path d="M12 44C24 41 38 29 54 14V52H12Z" fill="#d6d3d1"></path><path d="M12 10V52H56" stroke="#334155" stroke-width="2"></path><path d="M12 38L55 18" stroke="#dc2626" stroke-width="2" stroke-dasharray="3.5 2.5"></path><path d="M12 44C24 41 38 29 54 14" stroke="#57534e" stroke-width="3"></path></svg> Hoek-Brown Failure Criterion</h2>
+        <div class="card-tag cat-rock">Rock Engineering</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f5f5f4"></rect><path d="M12 44C24 41 38 29 54 14V52H12Z" fill="#d6d3d1"></path><path d="M12 10V52H56" stroke="#334155" stroke-width="2"></path><path d="M12 38L55 18" stroke="#dc2626" stroke-width="2" stroke-dasharray="3.5 2.5"></path><path d="M12 44C24 41 38 29 54 14" stroke="#57534e" stroke-width="3"></path></svg> Hoek-Brown Failure Criterion</h2>
         <p>Generalized Hoek-Brown (2002/2019) with equivalent Mohr-Coulomb parameters (c', φ'), deformation modulus (Erm), and live plots.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="elastic_settlement.html" class="card" data-title="immediate elastic settlement schmertmann cpt boussinesq bowles">
       <div>
-        <div class="card-tag">Settlement</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f0f9ff"></rect><rect x="8" y="22" width="48" height="34" rx="3" fill="#eadcbc"></rect><path d="M8 22H56" stroke="#d6bf8f" stroke-width="2"></path><path d="M32 26L46 35L32 53Z" fill="#bae6fd" stroke="#0284c7" stroke-width="1.75"></path><path d="M8 23Q32 37 56 23" stroke="#0284c7" stroke-width="2.25" stroke-dasharray="3.5 2.5"></path><rect x="20" y="16" width="24" height="7" rx="1.5" fill="#0284c7"></rect><path d="M32 3L32 13M29.6 9.2L32 13L34.4 9.2" stroke="#dc2626" stroke-width="2.5"></path></svg> Immediate Elastic Settlement</h2>
+        <div class="card-tag cat-settlement">Settlement</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f0f9ff"></rect><rect x="8" y="22" width="48" height="34" rx="3" fill="#eadcbc"></rect><path d="M8 22H56" stroke="#d6bf8f" stroke-width="2"></path><path d="M32 26L46 35L32 53Z" fill="#bae6fd" stroke="#0284c7" stroke-width="1.75"></path><path d="M8 23Q32 37 56 23" stroke="#0284c7" stroke-width="2.25" stroke-dasharray="3.5 2.5"></path><rect x="20" y="16" width="24" height="7" rx="1.5" fill="#0284c7"></rect><path d="M32 3L32 13M29.6 9.2L32 13L34.4 9.2" stroke="#dc2626" stroke-width="2.5"></path></svg> Immediate Elastic Settlement</h2>
         <p>Computes elastic settlement under flexible and rigid footings using Theory of Elasticity and Schmertmann (1978) CPT strain influence.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="earth_pressure.html" class="card" data-title="lateral earth pressure rankine coulomb active passive at rest">
       <div>
-        <div class="card-tag">Retaining Walls</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fff7ed"></rect><rect x="24" y="12" width="32" height="44" rx="3" fill="#eadcbc"></rect><rect x="17" y="10" width="7" height="46" rx="1.5" fill="#ea580c"></rect><path d="M24 14L47 54H24Z" fill="#dc2626" fill-opacity="0.16" stroke="#dc2626" stroke-width="2"></path><path d="M41 45L26 45M29.8 42.6L26 45L29.8 47.4" stroke="#dc2626" stroke-width="2"></path><path d="M34 32L26 32M29.8 29.6L26 32L29.8 34.4" stroke="#dc2626" stroke-width="2"></path></svg> Lateral Earth Pressure</h2>
+        <div class="card-tag cat-retaining">Retaining Walls</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fff7ed"></rect><rect x="24" y="12" width="32" height="44" rx="3" fill="#eadcbc"></rect><rect x="17" y="10" width="7" height="46" rx="1.5" fill="#ea580c"></rect><path d="M24 14L47 54H24Z" fill="#dc2626" fill-opacity="0.16" stroke="#dc2626" stroke-width="2"></path><path d="M41 45L26 45M29.8 42.6L26 45L29.8 47.4" stroke="#dc2626" stroke-width="2"></path><path d="M34 32L26 32M29.8 29.6L26 32L29.8 34.4" stroke="#dc2626" stroke-width="2"></path></svg> Lateral Earth Pressure</h2>
         <p>Active (Ka), passive (Kp), and at-rest (Ko) lateral earth pressures using Rankine & Coulomb theories with slope, batter, and water table.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="seismic_earth_pressure.html" class="card" data-title="seismic earth pressure mononobe okabe kae kpe dynamic increment seed whitman earthquake pseudo-static kh pga">
       <div>
-        <div class="card-tag">Retaining Walls</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fff7ed"></rect><rect x="24" y="18" width="32" height="38" rx="3" fill="#eadcbc"></rect><rect x="17" y="16" width="7" height="40" rx="1.5" fill="#ea580c"></rect><path d="M24 20L43 54H24Z" fill="#fed7aa" stroke="#ea580c" stroke-width="2"></path><path d="M24 20H37L31 54H24Z" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2.5"></path><path d="M9 10l5-4 5 6 5-6 5 6 5-6 5 6 5-6 5 4" stroke="#dc2626" stroke-width="2.25"></path></svg> Seismic Earth Pressure (M-O)</h2>
+        <div class="card-tag cat-retaining">Retaining Walls</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fff7ed"></rect><rect x="24" y="18" width="32" height="38" rx="3" fill="#eadcbc"></rect><rect x="17" y="16" width="7" height="40" rx="1.5" fill="#ea580c"></rect><path d="M24 20L43 54H24Z" fill="#fed7aa" stroke="#ea580c" stroke-width="2"></path><path d="M24 20H37L31 54H24Z" fill="#dc2626" fill-opacity="0.18" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 2.5"></path><path d="M9 10l5-4 5 6 5-6 5 6 5-6 5 6 5-6 5 4" stroke="#dc2626" stroke-width="2.25"></path></svg> Seismic Earth Pressure (M-O)</h2>
         <p>Mononobe&ndash;Okabe seismic active and passive earth pressure with wall friction, sloping backfill and batter: dynamic increment, resultant height and failure wedge.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="lateral_pile_py_curves.html" class="card" data-title="lateral pile py curves matlock api sand soft clay">
       <div>
-        <div class="card-tag">Foundations & Piles</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#eef2ff"></rect><rect x="8" y="16" width="48" height="40" rx="3" fill="#eadcbc"></rect><path d="M8 16H56" stroke="#d6bf8f" stroke-width="2"></path><path d="M24 8Q27 34 33 54" stroke="#4f46e5" stroke-width="6"></path><path d="M6 9L19 9M15.2 11.4L19 9L15.2 6.6" stroke="#dc2626" stroke-width="2.5"></path><path d="M31 26l3-3 3 6 3-6 3 6 3-6 3 3" stroke="#818cf8" stroke-width="2"></path><path d="M33 39l3-3 3 6 3-6 3 6 3-6 3 3" stroke="#818cf8" stroke-width="2"></path></svg> Lateral Pile P-y Curves</h2>
+        <div class="card-tag cat-foundations">Foundations & Piles</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#eef2ff"></rect><rect x="8" y="16" width="48" height="40" rx="3" fill="#eadcbc"></rect><path d="M8 16H56" stroke="#d6bf8f" stroke-width="2"></path><path d="M24 8Q27 34 33 54" stroke="#4f46e5" stroke-width="6"></path><path d="M6 9L19 9M15.2 11.4L19 9L15.2 6.6" stroke="#dc2626" stroke-width="2.5"></path><path d="M31 26l3-3 3 6 3-6 3 6 3-6 3 3" stroke="#818cf8" stroke-width="2"></path><path d="M33 39l3-3 3 6 3-6 3 6 3-6 3 3" stroke="#818cf8" stroke-width="2"></path></svg> Lateral Pile P-y Curves</h2>
         <p>Generates non-linear p-y response curves for laterally loaded piles in soft clays (Matlock 1970) and sands (API RP 2A).</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="liquefaction_potential.html" class="card" data-title="liquefaction potential factor of safety idriss boulanger spt csr crr">
       <div>
-        <div class="card-tag">Seismic & Foundations</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#eef2ff"></rect><rect x="8" y="22" width="48" height="34" rx="3" fill="#eadcbc"></rect><path d="M8 22H56" stroke="#d6bf8f" stroke-width="2"></path><rect x="8" y="33" width="48" height="14" fill="#0ea5e9" fill-opacity="0.35"></rect><path d="M25 22L32 15L39 22Z" fill="#d6bf8f"></path><circle cx="32" cy="9" r="2.5" fill="#0ea5e9"></circle><circle cx="26" cy="11" r="1.8" fill="#0ea5e9"></circle><circle cx="38" cy="11" r="1.8" fill="#0ea5e9"></circle><path d="M10 52q4-4.5 8 0t8 0 8 0 8 0 8 0" stroke="#dc2626" stroke-width="2.25"></path></svg> Liquefaction Potential</h2>
+        <div class="card-tag cat-foundations">Seismic & Foundations</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#eef2ff"></rect><rect x="8" y="22" width="48" height="34" rx="3" fill="#eadcbc"></rect><path d="M8 22H56" stroke="#d6bf8f" stroke-width="2"></path><rect x="8" y="33" width="48" height="14" fill="#0ea5e9" fill-opacity="0.35"></rect><path d="M25 22L32 15L39 22Z" fill="#d6bf8f"></path><circle cx="32" cy="9" r="2.5" fill="#0ea5e9"></circle><circle cx="26" cy="11" r="1.8" fill="#0ea5e9"></circle><circle cx="38" cy="11" r="1.8" fill="#0ea5e9"></circle><path d="M10 52q4-4.5 8 0t8 0 8 0 8 0 8 0" stroke="#dc2626" stroke-width="2.25"></path></svg> Liquefaction Potential</h2>
         <p>Factor of Safety (FS) against liquefaction triggering using Idriss & Boulanger (2008) SPT methodology with magnitude corrections.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="layered_settlement.html" class="card" data-title="multi layer settlement sublayer boussinesq stratigraphy">
       <div>
-        <div class="card-tag">Settlement</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f0f9ff"></rect><rect x="8" y="22" width="48" height="11" fill="#eadcbc"></rect><rect x="8" y="33" width="48" height="11" fill="#d6bf8f"></rect><path d="M8 44H56V53A3 3 0 0 1 53 56H11A3 3 0 0 1 8 53Z" fill="#bae6fd"></path><path d="M23 22C21 40 28 50 32 52C36 50 43 40 41 22" stroke="#0284c7" stroke-width="2.25" stroke-dasharray="3.5 2.5"></path><rect x="21" y="16" width="22" height="6" rx="1.5" fill="#0284c7"></rect><path d="M32 3L32 13M29.6 9.2L32 13L34.4 9.2" stroke="#dc2626" stroke-width="2.5"></path></svg> Multi-Layer Settlement</h2>
+        <div class="card-tag cat-settlement">Settlement</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f0f9ff"></rect><rect x="8" y="22" width="48" height="11" fill="#eadcbc"></rect><rect x="8" y="33" width="48" height="11" fill="#d6bf8f"></rect><path d="M8 44H56V53A3 3 0 0 1 53 56H11A3 3 0 0 1 8 53Z" fill="#bae6fd"></path><path d="M23 22C21 40 28 50 32 52C36 50 43 40 41 22" stroke="#0284c7" stroke-width="2.25" stroke-dasharray="3.5 2.5"></path><rect x="21" y="16" width="22" height="6" rx="1.5" fill="#0284c7"></rect><path d="M32 3L32 13M29.6 9.2L32 13L34.4 9.2" stroke="#dc2626" stroke-width="2.5"></path></svg> Multi-Layer Settlement</h2>
         <p>Multi-layer settlement combining sand elastic modulus, Schmertmann CPT, and non-linear clay consolidation with Boussinesq stress.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="gradation_plotter.html" class="card" data-title="particle size distribution psd gradation sieve curve d10 d30 d60 cu cc">
       <div>
-        <div class="card-tag">Lab & Soil Mechanics</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#ecfdf5"></rect><path d="M24 10V52M36 10V52M48 10V52" stroke="#a7f3d0" stroke-width="1.25"></path><path d="M12 10V52H56" stroke="#334155" stroke-width="2"></path><path d="M14 50C24 48 28 36 34 27C40 18 46 14 55 13" stroke="#059669" stroke-width="3"></path><circle cx="25" cy="41" r="2.8" fill="#ffffff" stroke="#059669" stroke-width="2"></circle><circle cx="34" cy="27" r="2.8" fill="#ffffff" stroke="#059669" stroke-width="2"></circle><circle cx="45" cy="16.5" r="2.8" fill="#ffffff" stroke="#059669" stroke-width="2"></circle></svg> Particle Size Distribution (PSD)</h2>
+        <div class="card-tag cat-lab">Lab & Soil Mechanics</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#ecfdf5"></rect><path d="M24 10V52M36 10V52M48 10V52" stroke="#a7f3d0" stroke-width="1.25"></path><path d="M12 10V52H56" stroke="#334155" stroke-width="2"></path><path d="M14 50C24 48 28 36 34 27C40 18 46 14 55 13" stroke="#059669" stroke-width="3"></path><circle cx="25" cy="41" r="2.8" fill="#ffffff" stroke="#059669" stroke-width="2"></circle><circle cx="34" cy="27" r="2.8" fill="#ffffff" stroke="#059669" stroke-width="2"></circle><circle cx="45" cy="16.5" r="2.8" fill="#ffffff" stroke="#059669" stroke-width="2"></circle></svg> Particle Size Distribution (PSD)</h2>
         <p>Semi-log gradation curve plotter with ASTM sieve presets, CSV import, boundary envelopes, D10/D30/D60, Cu, and Cc coefficients.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="pile_group_efficiency.html" class="card" data-title="pile group efficiency settlement converse-labarre los angeles group action block failure equivalent raft">
       <div>
-        <div class="card-tag">Foundations & Piles</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#eef2ff"></rect><rect x="8" y="21" width="48" height="35" rx="3" fill="#eadcbc"></rect><path d="M8 21H56" stroke="#d6bf8f" stroke-width="2"></path><rect x="10" y="13" width="44" height="8" rx="2" fill="#4f46e5"></rect><g><rect x="14" y="21" width="6" height="29" fill="#4f46e5"></rect><path d="M14 50L17 55L20 50Z" fill="#4f46e5"></path></g><g><rect x="29" y="21" width="6" height="29" fill="#4f46e5"></rect><path d="M29 50L32 55L35 50Z" fill="#4f46e5"></path></g><g><rect x="44" y="21" width="6" height="29" fill="#4f46e5"></rect><path d="M44 50L47 55L50 50Z" fill="#4f46e5"></path></g><path d="M32 2L32 10M29.6 6.2L32 10L34.4 6.2" stroke="#dc2626" stroke-width="2.5"></path></svg> Pile Group Efficiency & Settlement</h2>
+        <div class="card-tag cat-foundations">Foundations & Piles</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#eef2ff"></rect><rect x="8" y="21" width="48" height="35" rx="3" fill="#eadcbc"></rect><path d="M8 21H56" stroke="#d6bf8f" stroke-width="2"></path><rect x="10" y="13" width="44" height="8" rx="2" fill="#4f46e5"></rect><g><rect x="14" y="21" width="6" height="29" fill="#4f46e5"></rect><path d="M14 50L17 55L20 50Z" fill="#4f46e5"></path></g><g><rect x="29" y="21" width="6" height="29" fill="#4f46e5"></rect><path d="M29 50L32 55L35 50Z" fill="#4f46e5"></path></g><g><rect x="44" y="21" width="6" height="29" fill="#4f46e5"></rect><path d="M44 50L47 55L50 50Z" fill="#4f46e5"></path></g><path d="M32 2L32 10M29.6 6.2L32 10L34.4 6.2" stroke="#dc2626" stroke-width="2.5"></path></svg> Pile Group Efficiency & Settlement</h2>
         <p>Converse-Labarre and Los Angeles Group Action efficiency, cohesive block shear check, and 2:1 equivalent raft 1D consolidation settlement.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="deep_foundation_capacity.html" class="card" data-title="deep foundation axial capacity driven pile drilled shaft bored pile alpha beta lambda uplift fhwa gec-10 o'neill reese igm belled">
       <div>
-        <div class="card-tag">Foundations & Piles</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#eef2ff"></rect><rect x="8" y="18" width="48" height="38" rx="3" fill="#eadcbc"></rect><path d="M8 18H56" stroke="#d6bf8f" stroke-width="2"></path><rect x="27" y="11" width="10" height="37" fill="#4f46e5"></rect><path d="M27 48L32 54L37 48Z" fill="#4f46e5"></path><path d="M32 2L32 9M29.6 5.2L32 9L34.4 5.2" stroke="#dc2626" stroke-width="2.5"></path><path d="M21 31L21 23M22.8 26L21 23L19.2 26" stroke="#4f46e5" stroke-width="2"></path><path d="M21 45L21 37M22.8 40L21 37L19.2 40" stroke="#4f46e5" stroke-width="2"></path><path d="M43 31L43 23M44.8 26L43 23L41.2 26" stroke="#4f46e5" stroke-width="2"></path><path d="M43 45L43 37M44.8 40L43 37L41.2 40" stroke="#4f46e5" stroke-width="2"></path></svg> Deep Foundation Axial Capacity</h2>
+        <div class="card-tag cat-foundations">Foundations & Piles</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#eef2ff"></rect><rect x="8" y="18" width="48" height="38" rx="3" fill="#eadcbc"></rect><path d="M8 18H56" stroke="#d6bf8f" stroke-width="2"></path><rect x="27" y="11" width="10" height="37" fill="#4f46e5"></rect><path d="M27 48L32 54L37 48Z" fill="#4f46e5"></path><path d="M32 2L32 9M29.6 5.2L32 9L34.4 5.2" stroke="#dc2626" stroke-width="2.5"></path><path d="M21 31L21 23M22.8 26L21 23L19.2 26" stroke="#4f46e5" stroke-width="2"></path><path d="M21 45L21 37M22.8 40L21 37L19.2 40" stroke="#4f46e5" stroke-width="2"></path><path d="M43 31L43 23M44.8 26L43 23L41.2 26" stroke="#4f46e5" stroke-width="2"></path><path d="M43 45L43 37M44.8 40L43 37L41.2 40" stroke="#4f46e5" stroke-width="2"></path></svg> Deep Foundation Axial Capacity</h2>
         <p>Compressive and uplift capacity of driven piles (&alpha;, &lambda;, &beta;) and drilled shafts (O'Neill &amp; Reese / FHWA GEC-10, IGM, belled bases, exclusion zones).</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="proctor_analyzer.html" class="card" data-title="proctor compaction curve omc mdd zero air voids zav">
       <div>
-        <div class="card-tag">Lab & Soil Mechanics</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#ecfdf5"></rect><path d="M12 10V52H56" stroke="#334155" stroke-width="2"></path><path d="M22 13Q39 26 55 46" stroke="#34d399" stroke-width="2" stroke-dasharray="3.5 2.5"></path><path d="M33 30V52" stroke="#dc2626" stroke-width="1.75" stroke-dasharray="3 2.5"></path><path d="M16 46Q33 14 50 44" stroke="#059669" stroke-width="3"></path><circle cx="33" cy="29.5" r="3.5" fill="#dc2626"></circle></svg> Proctor Compaction Analyzer</h2>
+        <div class="card-tag cat-lab">Lab & Soil Mechanics</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#ecfdf5"></rect><path d="M12 10V52H56" stroke="#334155" stroke-width="2"></path><path d="M22 13Q39 26 55 46" stroke="#34d399" stroke-width="2" stroke-dasharray="3.5 2.5"></path><path d="M33 30V52" stroke="#dc2626" stroke-width="1.75" stroke-dasharray="3 2.5"></path><path d="M16 46Q33 14 50 44" stroke="#059669" stroke-width="3"></path><circle cx="33" cy="29.5" r="3.5" fill="#dc2626"></circle></svg> Proctor Compaction Analyzer</h2>
         <p>Quadratic regression compaction fitting to determine Optimum Moisture Content (OMC), Maximum Dry Density (MDD), and ZAV curves.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="rock_mass_classification.html" class="card" data-title="rock mass classification rmr89 q system gsi bieniawski barton hoek">
       <div>
-        <div class="card-tag">Rock Engineering</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f5f5f4"></rect><path d="M32 9L53 21V43L32 55L11 43V21Z" fill="#d6d3d1"></path><path d="M32 9L53 21V43L32 55L11 43V21ZM11 21L32 32L53 21M32 32V55" stroke="#57534e" stroke-width="2.25"></path><path d="M17 27L25 46M37 39L48 32M20 18L44 16" stroke="#334155" stroke-width="1.75" stroke-dasharray="3 2.5"></path></svg> Rock Mass Classification</h2>
+        <div class="card-tag cat-rock">Rock Engineering</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f5f5f4"></rect><path d="M32 9L53 21V43L32 55L11 43V21Z" fill="#d6d3d1"></path><path d="M32 9L53 21V43L32 55L11 43V21ZM11 21L32 32L53 21M32 32V55" stroke="#57534e" stroke-width="2.25"></path><path d="M17 27L25 46M37 39L48 32M20 18L44 16" stroke="#334155" stroke-width="1.75" stroke-dasharray="3 2.5"></path></svg> Rock Mass Classification</h2>
         <p>Determines rock mass engineering quality ratings using Bieniawski (1989) RMR89, Barton (1974) Q-System, and Hoek (2013) GSI.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="seismic_site_classification.html" class="card" data-title="seismic site classification response spectrum asce 7 eurocode 8 vs30 n60">
       <div>
-        <div class="card-tag">Seismic & Foundations</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#eef2ff"></rect><rect x="8" y="30" width="48" height="9" fill="#eadcbc"></rect><rect x="8" y="39" width="48" height="9" fill="#d6bf8f"></rect><path d="M8 48H56V53A3 3 0 0 1 53 56H11A3 3 0 0 1 8 53Z" fill="#c7d2fe"></path><path d="M7 20H14L18 9L23 28L28 13L32 22L36 18L39 20H57" stroke="#dc2626" stroke-width="2.5"></path><path d="M48 53L48 33M50.4 36.8L48 33L45.6 36.8" stroke="#4f46e5" stroke-width="2.5"></path></svg> Seismic Site Classification</h2>
+        <div class="card-tag cat-foundations">Seismic & Foundations</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#eef2ff"></rect><rect x="8" y="30" width="48" height="9" fill="#eadcbc"></rect><rect x="8" y="39" width="48" height="9" fill="#d6bf8f"></rect><path d="M8 48H56V53A3 3 0 0 1 53 56H11A3 3 0 0 1 8 53Z" fill="#c7d2fe"></path><path d="M7 20H14L18 9L23 28L28 13L32 22L36 18L39 20H57" stroke="#dc2626" stroke-width="2.5"></path><path d="M48 53L48 33M50.4 36.8L48 33L45.6 36.8" stroke="#4f46e5" stroke-width="2.5"></path></svg> Seismic Site Classification</h2>
         <p>Assigns ASCE 7-16/22 and Eurocode 8 Site Class from 30m average Vs30, N60, and su with live Design Response Spectrum (Sa vs. T).</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="bearing_capacity.html" class="card" data-title="bearing capacity shallow footings terzaghi meyerhof hansen vesic">
       <div>
-        <div class="card-tag">Foundations & Piles</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#eef2ff"></rect><rect x="8" y="30" width="48" height="26" rx="3" fill="#eadcbc"></rect><path d="M8 30H56" stroke="#d6bf8f" stroke-width="2"></path><path d="M20 34L32 46L44 34Z" fill="#c7d2fe"></path><path d="M32 46C22 52 12 45 10 31M32 46C42 52 52 45 54 31" stroke="#4f46e5" stroke-width="2" stroke-dasharray="3 2.5"></path><rect x="18" y="27" width="28" height="7" rx="1.5" fill="#4f46e5"></rect><rect x="28" y="15" width="8" height="12" fill="#4f46e5"></rect><path d="M32 3L32 12M29.6 8.2L32 12L34.4 8.2" stroke="#dc2626" stroke-width="2.5"></path></svg> Shallow Bearing Capacity</h2>
+        <div class="card-tag cat-foundations">Foundations & Piles</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#eef2ff"></rect><rect x="8" y="30" width="48" height="26" rx="3" fill="#eadcbc"></rect><path d="M8 30H56" stroke="#d6bf8f" stroke-width="2"></path><path d="M20 34L32 46L44 34Z" fill="#c7d2fe"></path><path d="M32 46C22 52 12 45 10 31M32 46C42 52 52 45 54 31" stroke="#4f46e5" stroke-width="2" stroke-dasharray="3 2.5"></path><rect x="18" y="27" width="28" height="7" rx="1.5" fill="#4f46e5"></rect><rect x="28" y="15" width="8" height="12" fill="#4f46e5"></rect><path d="M32 3L32 12M29.6 8.2L32 12L34.4 8.2" stroke="#dc2626" stroke-width="2.5"></path></svg> Shallow Bearing Capacity</h2>
         <p>Ultimate and allowable bearing capacity for strip, square, circular, and rectangular footings via Terzaghi, Meyerhof, Hansen, and Vesic.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="soil_permeability.html" class="card" data-title="soil permeability hydraulic conductivity constant head falling head hazen">
       <div>
-        <div class="card-tag">Lab & Soil Mechanics</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#ecfdf5"></rect><rect x="28" y="6" width="8" height="21" rx="1" fill="#ffffff" stroke="#334155" stroke-width="1.75"></rect><rect x="29" y="11" width="6" height="16" fill="#0ea5e9"></rect><rect x="17" y="27" width="30" height="22" rx="2.5" fill="#eadcbc" stroke="#334155" stroke-width="2"></rect><circle cx="23" cy="33" r="2" fill="#d6bf8f"></circle><circle cx="31" cy="37" r="2" fill="#d6bf8f"></circle><circle cx="40" cy="32" r="2" fill="#d6bf8f"></circle><circle cx="25" cy="43" r="2" fill="#d6bf8f"></circle><circle cx="36" cy="44" r="2" fill="#d6bf8f"></circle><circle cx="42" cy="40" r="2" fill="#d6bf8f"></circle><path d="M32 50L32 59M30.2 56L32 59L33.8 56" stroke="#0ea5e9" stroke-width="2.25"></path></svg> Soil Permeability Calculator</h2>
+        <div class="card-tag cat-lab">Lab & Soil Mechanics</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#ecfdf5"></rect><rect x="28" y="6" width="8" height="21" rx="1" fill="#ffffff" stroke="#334155" stroke-width="1.75"></rect><rect x="29" y="11" width="6" height="16" fill="#0ea5e9"></rect><rect x="17" y="27" width="30" height="22" rx="2.5" fill="#eadcbc" stroke="#334155" stroke-width="2"></rect><circle cx="23" cy="33" r="2" fill="#d6bf8f"></circle><circle cx="31" cy="37" r="2" fill="#d6bf8f"></circle><circle cx="40" cy="32" r="2" fill="#d6bf8f"></circle><circle cx="25" cy="43" r="2" fill="#d6bf8f"></circle><circle cx="36" cy="44" r="2" fill="#d6bf8f"></circle><circle cx="42" cy="40" r="2" fill="#d6bf8f"></circle><path d="M32 50L32 59M30.2 56L32 59L33.8 56" stroke="#0ea5e9" stroke-width="2.25"></path></svg> Soil Permeability Calculator</h2>
         <p>Constant Head, Falling Head, and Hazen empirical hydraulic conductivity with void ratio and temperature corrections.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="soil_phase_relationships.html" class="card" data-title="soil phase relationships void ratio porosity saturation unit weight 3 phase diagram">
       <div>
-        <div class="card-tag">Lab & Soil Mechanics</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#ecfdf5"></rect><rect x="13" y="10" width="30" height="44" rx="3" fill="#ffffff"></rect><rect x="14" y="11" width="28" height="11" fill="#a7f3d0"></rect><rect x="14" y="22" width="28" height="13" fill="#0ea5e9" fill-opacity="0.55"></rect><path d="M14 35H42V50A3 3 0 0 1 39 53H17A3 3 0 0 1 14 50Z" fill="#d6bf8f"></path><rect x="13" y="10" width="30" height="44" rx="3" stroke="#334155" stroke-width="2"></rect><path d="M13 22H43M13 35H43" stroke="#334155" stroke-width="1.5"></path><path d="M49 11V53M47 11H51M47 53H51" stroke="#059669" stroke-width="2"></path></svg> Soil Phase Relationships</h2>
+        <div class="card-tag cat-lab">Lab & Soil Mechanics</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#ecfdf5"></rect><rect x="13" y="10" width="30" height="44" rx="3" fill="#ffffff"></rect><rect x="14" y="11" width="28" height="11" fill="#a7f3d0"></rect><rect x="14" y="22" width="28" height="13" fill="#0ea5e9" fill-opacity="0.55"></rect><path d="M14 35H42V50A3 3 0 0 1 39 53H17A3 3 0 0 1 14 50Z" fill="#d6bf8f"></path><rect x="13" y="10" width="30" height="44" rx="3" stroke="#334155" stroke-width="2"></rect><path d="M13 22H43M13 35H43" stroke="#334155" stroke-width="1.5"></path><path d="M49 11V53M47 11H51M47 53H51" stroke="#059669" stroke-width="2"></path></svg> Soil Phase Relationships</h2>
         <p>Bidirectional solver for soil index and phase properties (w, e, n, Sr, Gs, γ, γd, γsat, γ') with interactive 3-phase soil block visualizer.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="spatial_converter.html" class="card" data-title="spatial converter geojson kml kmz gpx csv gis mapping">
       <div>
-        <div class="card-tag">GIS & Spatial</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fdf4ff"></rect><path d="M10 10H24L30 16V36H10Z" fill="#ffffff" stroke="#334155" stroke-width="2"></path><path d="M24 10V16H30" stroke="#334155" stroke-width="2"></path><path d="M34 28H48L54 34V54H34Z" fill="#f5d0fe" stroke="#c026d3" stroke-width="2"></path><path d="M48 28V34H54" stroke="#c026d3" stroke-width="2"></path><path d="M35 15Q46 15 46 22" stroke="#c026d3" stroke-width="2.5"></path><path d="M46 22L43 18.5M46 22L48.6 18.2" stroke="#c026d3" stroke-width="2.5"></path><path d="M29 49Q18 49 18 42" stroke="#c026d3" stroke-width="2.5"></path><path d="M18 42L21 45.5M18 42L15.4 45.8" stroke="#c026d3" stroke-width="2.5"></path></svg> Spatial & GIS Format Converter</h2>
+        <div class="card-tag cat-gis">GIS & Spatial</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fdf4ff"></rect><path d="M10 10H24L30 16V36H10Z" fill="#ffffff" stroke="#334155" stroke-width="2"></path><path d="M24 10V16H30" stroke="#334155" stroke-width="2"></path><path d="M34 28H48L54 34V54H34Z" fill="#f5d0fe" stroke="#c026d3" stroke-width="2"></path><path d="M48 28V34H54" stroke="#c026d3" stroke-width="2"></path><path d="M35 15Q46 15 46 22" stroke="#c026d3" stroke-width="2.5"></path><path d="M46 22L43 18.5M46 22L48.6 18.2" stroke="#c026d3" stroke-width="2.5"></path><path d="M29 49Q18 49 18 42" stroke="#c026d3" stroke-width="2.5"></path><path d="M18 42L21 45.5M18 42L15.4 45.8" stroke="#c026d3" stroke-width="2.5"></path></svg> Spatial & GIS Format Converter</h2>
         <p>Converts and filters survey and map datasets between GeoJSON, KML, KMZ, GPX, and CSV formats with instant browser download.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="stress_calculator_simple.html" class="card" data-title="stress calculator simple point load boussinesq westergaard">
       <div>
-        <div class="card-tag">Stress Distribution</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f5f3ff"></rect><path d="M13 18C13 42 26 54 32 54C38 54 51 42 51 18" stroke="#a78bfa" stroke-width="2" stroke-dasharray="3.5 2.5"></path><path d="M20 18C20 34 28 42 32 42C36 42 44 34 44 18" stroke="#7c3aed" stroke-width="2.25"></path><path d="M26 18C26 26 30 30 32 30C34 30 38 26 38 18Z" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2.25"></path><path d="M8 18H56" stroke="#334155" stroke-width="2.25"></path><path d="M32 3L32 15M29.6 11.2L32 15L34.4 11.2" stroke="#dc2626" stroke-width="2.75"></path></svg> Stress Calculator (Simple)</h2>
+        <div class="card-tag cat-stress">Stress Distribution</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f5f3ff"></rect><path d="M13 18C13 42 26 54 32 54C38 54 51 42 51 18" stroke="#a78bfa" stroke-width="2" stroke-dasharray="3.5 2.5"></path><path d="M20 18C20 34 28 42 32 42C36 42 44 34 44 18" stroke="#7c3aed" stroke-width="2.25"></path><path d="M26 18C26 26 30 30 32 30C34 30 38 26 38 18Z" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2.25"></path><path d="M8 18H56" stroke="#334155" stroke-width="2.25"></path><path d="M32 3L32 15M29.6 11.2L32 15L34.4 11.2" stroke="#dc2626" stroke-width="2.75"></path></svg> Stress Calculator (Simple)</h2>
         <p>Fast single-point vertical stress increase solver under point and line loads using Boussinesq & Westergaard formulations.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="stress_calculator.html" class="card" data-title="stress distribution boussinesq westergaard point line area load isobars">
       <div>
-        <div class="card-tag">Stress Distribution</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f5f3ff"></rect><path d="M13 18C13 42 26 54 32 54C38 54 51 42 51 18" stroke="#a78bfa" stroke-width="2" stroke-dasharray="3.5 2.5"></path><path d="M20 18C20 34 28 42 32 42C36 42 44 34 44 18" stroke="#7c3aed" stroke-width="2.25"></path><path d="M26 18C26 26 30 30 32 30C34 30 38 26 38 18Z" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2.25"></path><path d="M8 18H56" stroke="#334155" stroke-width="2.25"></path><path d="M32 3L32 15M29.6 11.2L32 15L34.4 11.2" stroke="#dc2626" stroke-width="2.75"></path></svg> Stress Distribution (Boussinesq)</h2>
+        <div class="card-tag cat-stress">Stress Distribution</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f5f3ff"></rect><path d="M13 18C13 42 26 54 32 54C38 54 51 42 51 18" stroke="#a78bfa" stroke-width="2" stroke-dasharray="3.5 2.5"></path><path d="M20 18C20 34 28 42 32 42C36 42 44 34 44 18" stroke="#7c3aed" stroke-width="2.25"></path><path d="M26 18C26 26 30 30 32 30C34 30 38 26 38 18Z" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2.25"></path><path d="M8 18H56" stroke="#334155" stroke-width="2.25"></path><path d="M32 3L32 15M29.6 11.2L32 15L34.4 11.2" stroke="#dc2626" stroke-width="2.75"></path></svg> Stress Distribution (Boussinesq)</h2>
         <p>Vertical stress increase (Δσz) at any depth in semi-infinite soil masses under point, line, and rectangular loads with isobar bulbs.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="terzaghi_consolidation.html" class="card" data-title="terzaghi time rate consolidation isochrones fourier series pore pressure">
       <div>
-        <div class="card-tag">Settlement</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f0f9ff"></rect><path d="M10 12H54M10 52H54" stroke="#0ea5e9" stroke-width="2.5" stroke-dasharray="4 3"></path><path d="M14 12Q26 32 14 52" stroke="#bae6fd" stroke-width="2.5"></path><path d="M14 12Q38 32 14 52" stroke="#38bdf8" stroke-width="2.5"></path><path d="M14 12Q52 32 14 52" stroke="#0284c7" stroke-width="3"></path><path d="M14 9V55" stroke="#334155" stroke-width="2"></path></svg> Terzaghi Time Rate & Isochrones</h2>
+        <div class="card-tag cat-settlement">Settlement</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f0f9ff"></rect><path d="M10 12H54M10 52H54" stroke="#0ea5e9" stroke-width="2.5" stroke-dasharray="4 3"></path><path d="M14 12Q26 32 14 52" stroke="#bae6fd" stroke-width="2.5"></path><path d="M14 12Q38 32 14 52" stroke="#38bdf8" stroke-width="2.5"></path><path d="M14 12Q52 32 14 52" stroke="#0284c7" stroke-width="3"></path><path d="M14 9V55" stroke="#334155" stroke-width="2"></path></svg> Terzaghi Time Rate & Isochrones</h2>
         <p>Bidirectional solver for time factor (Tv) vs U% and Fourier series excess pore pressure dissipation profiles for single/double drainage.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="uscs_classifier.html" class="card" data-title="uscs soil classification astm d2487 casagrande plasticity chart">
       <div>
-        <div class="card-tag">Lab & Soil Mechanics</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#ecfdf5"></rect><path d="M36 10V52" stroke="#34d399" stroke-width="1.5" stroke-dasharray="3 2.5"></path><path d="M12 10V52H56" stroke="#334155" stroke-width="2"></path><path d="M19 52L46 11" stroke="#34d399" stroke-width="2" stroke-dasharray="3.5 2.5"></path><path d="M22 50L55 22" stroke="#059669" stroke-width="3"></path><circle cx="28" cy="36" r="3" fill="#059669"></circle><circle cx="45" cy="24" r="3" fill="#dc2626"></circle><circle cx="46" cy="41" r="3" fill="#ffffff" stroke="#059669" stroke-width="2"></circle></svg> USCS Soil Classifier</h2>
+        <div class="card-tag cat-lab">Lab & Soil Mechanics</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#ecfdf5"></rect><path d="M36 10V52" stroke="#34d399" stroke-width="1.5" stroke-dasharray="3 2.5"></path><path d="M12 10V52H56" stroke="#334155" stroke-width="2"></path><path d="M19 52L46 11" stroke="#34d399" stroke-width="2" stroke-dasharray="3.5 2.5"></path><path d="M22 50L55 22" stroke="#059669" stroke-width="3"></path><circle cx="28" cy="36" r="3" fill="#059669"></circle><circle cx="45" cy="24" r="3" fill="#dc2626"></circle><circle cx="46" cy="41" r="3" fill="#ffffff" stroke="#059669" stroke-width="2"></circle></svg> USCS Soil Classifier</h2>
         <p>Standard ASTM D2487 coarse/fine soil classification with dual symbols, organic checks, and interactive Casagrande plasticity chart.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="stereonet_plotter.html" class="card" data-title="stereonet plotter kinematic rock mechanics dip direction wulff schmidt">
       <div>
-        <div class="card-tag">Rock Engineering</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f5f5f4"></rect><circle cx="32" cy="32" r="23" fill="#ffffff"></circle><path d="M32 9V55M9 32H55" stroke="#d6d3d1" stroke-width="1.25"></path><path d="M32 9A15 23 0 0 0 32 55" stroke="#57534e" stroke-width="2.5"></path><path d="M9 32A23 12 0 0 1 55 32" stroke="#a8a29e" stroke-width="2.5"></path><circle cx="32" cy="32" r="23" stroke="#334155" stroke-width="2"></circle><circle cx="45" cy="27" r="2.6" fill="#dc2626"></circle><circle cx="23" cy="41" r="2.6" fill="#dc2626"></circle><circle cx="40" cy="43" r="2.6" fill="#dc2626"></circle></svg> Stereonet Plotter</h2>
+        <div class="card-tag cat-rock">Rock Engineering</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f5f5f4"></rect><circle cx="32" cy="32" r="23" fill="#ffffff"></circle><path d="M32 9V55M9 32H55" stroke="#d6d3d1" stroke-width="1.25"></path><path d="M32 9A15 23 0 0 0 32 55" stroke="#57534e" stroke-width="2.5"></path><path d="M9 32A23 12 0 0 1 55 32" stroke="#a8a29e" stroke-width="2.5"></path><circle cx="32" cy="32" r="23" stroke="#334155" stroke-width="2"></circle><circle cx="45" cy="27" r="2.6" fill="#dc2626"></circle><circle cx="23" cy="41" r="2.6" fill="#dc2626"></circle><circle cx="40" cy="43" r="2.6" fill="#dc2626"></circle></svg> Stereonet Plotter</h2>
         <p>Kinematic stereonet plotting of planar features and poles using equal-area (Schmidt) or equal-angle (Wulff) projections.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="rqd_core_recovery.html" class="card" data-title="rqd core recovery log rock quality designation tcr scr">
       <div>
-        <div class="card-tag">Rock Engineering</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f5f5f4"></rect><rect x="8" y="12" width="48" height="40" rx="3" fill="#ffffff" stroke="#334155" stroke-width="2"></rect><path d="M8 25.3H56M8 38.6H56" stroke="#334155" stroke-width="1.5"></path><rect x="11" y="15" width="15" height="7" rx="1.5" fill="#57534e"></rect><rect x="28" y="15" width="4" height="7" rx="1.5" fill="#a8a29e"></rect><rect x="34" y="15" width="19" height="7" rx="1.5" fill="#57534e"></rect><rect x="11" y="28" width="7" height="7" rx="1.5" fill="#a8a29e"></rect><rect x="20" y="28" width="3" height="7" rx="1.5" fill="#a8a29e"></rect><rect x="25" y="28" width="28" height="7" rx="1.5" fill="#57534e"></rect><rect x="11" y="41" width="26" height="7" rx="1.5" fill="#57534e"></rect><rect x="39" y="41" width="5" height="7" rx="1.5" fill="#a8a29e"></rect><rect x="46" y="41" width="3" height="7" rx="1.5" fill="#a8a29e"></rect></svg> RQD & Core Recovery</h2>
+        <div class="card-tag cat-rock">Rock Engineering</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f5f5f4"></rect><rect x="8" y="12" width="48" height="40" rx="3" fill="#ffffff" stroke="#334155" stroke-width="2"></rect><path d="M8 25.3H56M8 38.6H56" stroke="#334155" stroke-width="1.5"></path><rect x="11" y="15" width="15" height="7" rx="1.5" fill="#57534e"></rect><rect x="28" y="15" width="4" height="7" rx="1.5" fill="#a8a29e"></rect><rect x="34" y="15" width="19" height="7" rx="1.5" fill="#57534e"></rect><rect x="11" y="28" width="7" height="7" rx="1.5" fill="#a8a29e"></rect><rect x="20" y="28" width="3" height="7" rx="1.5" fill="#a8a29e"></rect><rect x="25" y="28" width="28" height="7" rx="1.5" fill="#57534e"></rect><rect x="11" y="41" width="26" height="7" rx="1.5" fill="#57534e"></rect><rect x="39" y="41" width="5" height="7" rx="1.5" fill="#a8a29e"></rect><rect x="46" y="41" width="3" height="7" rx="1.5" fill="#a8a29e"></rect></svg> RQD & Core Recovery</h2>
         <p>Calculate and visualize Rock Quality Designation (RQD) and Total Core Recovery (TCR) from core run lengths.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="atterberg_limits.html" class="card" data-title="atterberg limits liquid limit flow curve plastic limit plasticity index liquidity index">
       <div>
-        <div class="card-tag">Lab & Soil Mechanics</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#ecfdf5"></rect><path d="M12 31H34V52" stroke="#dc2626" stroke-width="1.75" stroke-dasharray="3 2.5"></path><path d="M12 10V52H56" stroke="#334155" stroke-width="2"></path><path d="M16 18L53 45" stroke="#059669" stroke-width="3"></path><circle cx="22" cy="21" r="2.8" fill="#ffffff" stroke="#059669" stroke-width="2"></circle><circle cx="34" cy="29.8" r="2.8" fill="#ffffff" stroke="#059669" stroke-width="2"></circle><circle cx="45" cy="37.9" r="2.8" fill="#ffffff" stroke="#059669" stroke-width="2"></circle></svg> Atterberg Limits &amp; Flow Curve</h2>
+        <div class="card-tag cat-lab">Lab & Soil Mechanics</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#ecfdf5"></rect><path d="M12 31H34V52" stroke="#dc2626" stroke-width="1.75" stroke-dasharray="3 2.5"></path><path d="M12 10V52H56" stroke="#334155" stroke-width="2"></path><path d="M16 18L53 45" stroke="#059669" stroke-width="3"></path><circle cx="22" cy="21" r="2.8" fill="#ffffff" stroke="#059669" stroke-width="2"></circle><circle cx="34" cy="29.8" r="2.8" fill="#ffffff" stroke="#059669" stroke-width="2"></circle><circle cx="45" cy="37.9" r="2.8" fill="#ffffff" stroke="#059669" stroke-width="2"></circle></svg> Atterberg Limits &amp; Flow Curve</h2>
         <p>Plot the liquid limit flow curve on a semi-log scale to interpolate LL, flow index, plasticity index and liquidity index.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="mohr_coulomb_analyzer.html" class="card" data-title="mohr coulomb failure envelope triaxial cohesion friction angle mohr circles">
       <div>
-        <div class="card-tag">Lab & Soil Mechanics</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#ecfdf5"></rect><path d="M10 52H56M10 52V10" stroke="#334155" stroke-width="2"></path><path d="M16 52A8 8 0 0 1 32 52" stroke="#34d399" stroke-width="2.25"></path><path d="M26 52A12 12 0 0 1 50 52" stroke="#34d399" stroke-width="2.25"></path><path d="M10 45L56 25" stroke="#059669" stroke-width="3"></path></svg> Mohr-Coulomb Analyzer</h2>
+        <div class="card-tag cat-lab">Lab & Soil Mechanics</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#ecfdf5"></rect><path d="M10 52H56M10 52V10" stroke="#334155" stroke-width="2"></path><path d="M16 52A8 8 0 0 1 32 52" stroke="#34d399" stroke-width="2.25"></path><path d="M26 52A12 12 0 0 1 50 52" stroke="#34d399" stroke-width="2.25"></path><path d="M10 45L56 25" stroke="#059669" stroke-width="3"></path></svg> Mohr-Coulomb Analyzer</h2>
         <p>Fit the failure envelope to triaxial stages for effective cohesion and friction angle, with Mohr circles.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="spt_correction.html" class="card" data-title="spt standard penetration test n60 n1 60 correction overburden energy rod length">
       <div>
-        <div class="card-tag">In-Situ Testing</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f0fdfa"></rect><rect x="8" y="22" width="48" height="34" rx="3" fill="#eadcbc"></rect><path d="M8 22H56" stroke="#d6bf8f" stroke-width="2"></path><rect x="24" y="6" width="16" height="8" rx="1.5" fill="#0d9488"></rect><rect x="30" y="14" width="4" height="28" fill="#334155"></rect><rect x="28.5" y="40" width="7" height="11" rx="1" fill="#0d9488"></rect><path d="M28.5 51L32 56L35.5 51Z" fill="#0d9488"></path><path d="M15 4L15 15M12.6 11.2L15 15L17.4 11.2" stroke="#dc2626" stroke-width="2.25"></path></svg> SPT N-Value Correction</h2>
+        <div class="card-tag cat-in-situ">In-Situ Testing</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f0fdfa"></rect><rect x="8" y="22" width="48" height="34" rx="3" fill="#eadcbc"></rect><path d="M8 22H56" stroke="#d6bf8f" stroke-width="2"></path><rect x="24" y="6" width="16" height="8" rx="1.5" fill="#0d9488"></rect><rect x="30" y="14" width="4" height="28" fill="#334155"></rect><rect x="28.5" y="40" width="7" height="11" rx="1" fill="#0d9488"></rect><path d="M28.5 51L32 56L35.5 51Z" fill="#0d9488"></path><path d="M15 4L15 15M12.6 11.2L15 15L17.4 11.2" stroke="#dc2626" stroke-width="2.25"></path></svg> SPT N-Value Correction</h2>
         <p>Correct raw SPT blow counts to N60 and (N1)60 with overburden, energy, rod length, borehole and sampler factors.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="cbr_correlations.html" class="card" data-title="cbr dcp resilient modulus subgrade reaction k value aashto mepdg">
       <div>
-        <div class="card-tag">Pavement Design</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fefce8"></rect><rect x="15" y="27" width="34" height="26" rx="2.5" fill="#eadcbc" stroke="#334155" stroke-width="2"></rect><rect x="18" y="24" width="10" height="3.5" rx="1" fill="#ca8a04"></rect><rect x="36" y="24" width="10" height="3.5" rx="1" fill="#ca8a04"></rect><rect x="29" y="11" width="6" height="22" rx="1" fill="#334155"></rect><path d="M32 2L32 9M29.6 5.2L32 9L34.4 5.2" stroke="#dc2626" stroke-width="2.25"></path><path d="M32 33C28 37 28 41 32 44C36 41 36 37 32 33Z" fill="#d6bf8f"></path></svg> CBR &amp; Subgrade Correlations</h2>
+        <div class="card-tag cat-pavement">Pavement Design</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#fefce8"></rect><rect x="15" y="27" width="34" height="26" rx="2.5" fill="#eadcbc" stroke="#334155" stroke-width="2"></rect><rect x="18" y="24" width="10" height="3.5" rx="1" fill="#ca8a04"></rect><rect x="36" y="24" width="10" height="3.5" rx="1" fill="#ca8a04"></rect><rect x="29" y="11" width="6" height="22" rx="1" fill="#334155"></rect><path d="M32 2L32 9M29.6 5.2L32 9L34.4 5.2" stroke="#dc2626" stroke-width="2.25"></path><path d="M32 33C28 37 28 41 32 44C36 41 36 37 32 33Z" fill="#d6bf8f"></path></svg> CBR &amp; Subgrade Correlations</h2>
         <p>Convert CBR or DCP values to resilient modulus and modulus of subgrade reaction (AASHTO, MEPDG).</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
     </a>
     <a href="pumping_test.html" class="card" data-title="pumping test drawdown cooper jacob transmissivity storativity aquifer">
       <div>
-        <div class="card-tag">Lab & Soil Mechanics</div>
-        <h2><svg width="32" height="32" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f0fdfa"></rect><rect x="8" y="18" width="48" height="38" rx="3" fill="#eadcbc"></rect><path d="M8 18H56" stroke="#d6bf8f" stroke-width="2"></path><path d="M8 30C20 30 24 42 28 44H36C40 42 44 30 56 30V53A3 3 0 0 1 53 56H11A3 3 0 0 1 8 53Z" fill="#0ea5e9" fill-opacity="0.3"></path><path d="M8 30C20 30 24 42 28 44M36 44C40 42 44 30 56 30" stroke="#0ea5e9" stroke-width="2.25"></path><rect x="28" y="12" width="8" height="42" fill="#ffffff" stroke="#334155" stroke-width="2"></rect><path d="M28 44H36M28 48H36M28 52H36" stroke="#334155" stroke-width="1.25"></path><path d="M32 26L32 4M34.4 7.8L32 4L29.6 7.8" stroke="#0ea5e9" stroke-width="2.5"></path></svg> Drawdown Analyzer (Pumping Test)</h2>
+        <div class="card-tag cat-in-situ">Lab & Soil Mechanics</div>
+        <h2><svg width="44" height="44" class="tool-icon" aria-hidden="true" focusable="false" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#f0fdfa"></rect><rect x="8" y="18" width="48" height="38" rx="3" fill="#eadcbc"></rect><path d="M8 18H56" stroke="#d6bf8f" stroke-width="2"></path><path d="M8 30C20 30 24 42 28 44H36C40 42 44 30 56 30V53A3 3 0 0 1 53 56H11A3 3 0 0 1 8 53Z" fill="#0ea5e9" fill-opacity="0.3"></path><path d="M8 30C20 30 24 42 28 44M36 44C40 42 44 30 56 30" stroke="#0ea5e9" stroke-width="2.25"></path><rect x="28" y="12" width="8" height="42" fill="#ffffff" stroke="#334155" stroke-width="2"></rect><path d="M28 44H36M28 48H36M28 52H36" stroke="#334155" stroke-width="1.25"></path><path d="M32 26L32 4M34.4 7.8L32 4L29.6 7.8" stroke="#0ea5e9" stroke-width="2.5"></path></svg> Drawdown Analyzer (Pumping Test)</h2>
         <p>Estimate aquifer transmissivity and storativity from pumping test data with the Cooper-Jacob method.</p>
       </div>
       <div class="card-footer"><span>Launch Calculator</span> <span>&rarr;</span></div>
