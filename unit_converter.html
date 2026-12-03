@@ -621,6 +621,20 @@ const DASH_PATTERNS = [[], [5,5], [2,2], [10,5], [5,2,2,2], [10,2,2,2], [5,2,2,2
     .related { margin: 0 0 14px; padding: 12px 16px; background: var(--primary-light); border: 1px solid #bae6fd; border-radius: var(--radius); font-size: 13px; }
     .related p { margin: 0; }
     @media (max-width: 600px) { .per-unit, .unit-name { display: none; } }
+    .converter { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; }
+    .conv-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .conv-value { font-family: var(--mono); font-size: 18px; font-variant-numeric: tabular-nums; }
+    .conv-value.source { border-color: var(--primary); }
+    .swap-btn { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--border); border-radius: 50%; background: #fff; color: var(--primary); cursor: pointer; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); }
+    .swap-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+    .conv-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+    .conv-foot .hint { flex: 1 1 320px; }
+    .sig-label { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .sig-label select { width: auto; padding: 6px 10px; }
+    @media (max-width: 600px) {
+      .converter { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .swap-btn { margin: 0 auto; transform: rotate(90deg); }
+    }
   </style>
 <style id="formula-style">
 /* formula cards: accent bar; equations sit flush left, including the left-hand column of aligned equations */
@@ -684,30 +698,33 @@ mjx-container mjx-mtr > mjx-mtd:first-child { text-align: left !important; paddi
     <section class="field-set">
       <div class="section-title">1. Quantity</div>
       <div class="tab-bar" id="categoryBar" role="group" aria-label="Quantity"></div>
-      <p class="hint" id="categoryNote" style="margin: 0;"></p>
     </section>
 
     <section class="field-set">
-      <div class="section-title">2. Value to Convert</div>
-      <div class="grid-container" style="margin-bottom: 0;">
-        <div class="form-group">
-          <label for="value">Value</label>
-          <input type="number" id="value" step="any" placeholder="e.g., 100">
+      <div class="section-title">2. Convert</div>
+      <div class="converter">
+        <div class="conv-side">
+          <input type="text" id="value0" class="conv-value" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g., 100" aria-label="First value">
+          <select id="unit0" aria-label="Unit of the first value"></select>
         </div>
-        <div class="form-group">
-          <label for="fromUnit">From Unit</label>
-          <select id="fromUnit"></select>
+        <button type="button" class="swap-btn" id="swapBtn" title="Swap the two sides" aria-label="Swap the two values and units">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+        </button>
+        <div class="conv-side">
+          <input type="text" id="value1" class="conv-value" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Second value">
+          <select id="unit1" aria-label="Unit of the second value"></select>
         </div>
-        <div class="form-group">
-          <label for="sig">Significant Figures</label>
+      </div>
+      <p id="formMsg" class="hint" style="color: var(--danger); margin: 10px 0 0;"></p>
+      <div class="conv-foot">
+        <p class="hint" id="categoryNote" style="margin: 0;"></p>
+        <label class="sig-label">Significant figures
           <select id="sig">
             <option>3</option><option>4</option><option selected>5</option><option>6</option><option>8</option>
           </select>
-        </div>
+        </label>
       </div>
     </section>
-
-    <p id="formMsg" class="hint" style="color: var(--danger); margin: 0 0 12px;"></p>
 
     <div id="resultsArea" class="hidden">
       <div class="section-title">Results</div>
@@ -1109,9 +1126,50 @@ function formatValue(v, sig = 5) {
   }
   return Number(v.toPrecision(sig)).toLocaleString('en-US', { maximumFractionDigits: 12 });
 }
-function convertAll(value, categoryId, fromId, sig = 5) {
+/** A value as plain text for an editable box: `sig` significant figures, no thousands separators. */
+function plainValue(v, sig = 5) {
+  if (!Number.isFinite(v))
+    return '';
+  return String(Number(v.toPrecision(sig)));
+}
+/** Parses a typed value, allowing thousands separators and e-notation; undefined when it is not a number. */
+function parseValue(text) {
+  const t = text.trim().replace(/,/g, '');
+  if (t === '')
+    return undefined;
+  const v = Number(t);
+  return Number.isFinite(v) ? v : undefined;
+}
+/** The pair of units each quantity opens with in the two-way converter: usually SI on the left, US on the right. */
+const DEFAULT_PAIRS = {
+  pressure: ['kPa', 'psf'],
+  unitweight: ['kNm3', 'pcf'],
+  density: ['Mgm3', 'lbft3'],
+  conductivity: ['cms', 'ms'],
+  intrinsic: ['m2', 'darcy'],
+  cv: ['m2yr', 'ft2yr'],
+  force: ['kN', 'kip'],
+  lineload: ['kNm', 'klf'],
+  moment: ['kNm', 'kipft'],
+  subgrade: ['MNm3', 'pci'],
+  sectionmodulus: ['cm3m', 'in3ft'],
+  length: ['m', 'ft'],
+  area: ['m2', 'ft2'],
+  volume: ['m3', 'yd3'],
+  flow: ['Ls', 'usgpm'],
+  mass: ['kg', 'lb'],
+  acceleration: ['g', 'ms2'],
+  slope: ['hv', 'deg'],
+  temperature: ['C', 'F'],
+};
+function defaultPair(categoryId) {
+  const cat = getCategory(categoryId);
+  return DEFAULT_PAIRS[categoryId] ?? [cat.units[0].id, cat.units[1].id];
+}
+function convertAll(value, categoryId, fromId, sig = 5, toId) {
   const category = getCategory(categoryId);
   const from = getUnit(category, fromId);
+  const to = toId !== undefined ? getUnit(category, toId) : undefined;
   if (!Number.isFinite(value))
     throw new Error('Enter a number to convert.');
   if (category.id === 'slope' && (from.id === 'hv' ? value <= 0 : value < 0)) {
@@ -1135,8 +1193,8 @@ function convertAll(value, categoryId, fromId, sig = 5) {
     steps.push({
       title: `Convert to the SI unit (${category.base})`,
       formula: `\\begin{aligned}
-    x_{SI} &= x \\times f_{from} = ${s(value)}\\ ${tex(from.symbol)} \\times ${s(from.factor)}\\ ${tex(`${category.base}/${from.symbol}`)} = \\mathbf{${s(baseValue)}}\\ ${tex(category.base)}
-    \\end{aligned}`,
+   x_{SI} &= x \\times f_{from} = ${s(value)}\\ ${tex(from.symbol)} \\times ${s(from.factor)}\\ ${tex(`${category.base}/${from.symbol}`)} = \\mathbf{${s(baseValue)}}\\ ${tex(category.base)}
+   \\end{aligned}`,
       explanation: `1 ${from.symbol} = ${formatValue(from.factor, 10)} ${category.base}, from the exact definitions listed below.`,
     });
   }
@@ -1147,11 +1205,31 @@ function convertAll(value, categoryId, fromId, sig = 5) {
       explanation: category.id === 'slope' ? 'Angle from horizontal: θ = tan⁻¹(V/H).' : 'Offset scales: K = °C + 273.15, °F = 1.8 °C + 32.',
     });
   }
-  steps.push({
-    title: 'Convert from the SI unit to each unit',
-    formula: `\\begin{aligned} x_{to} &= \\frac{x_{SI}}{f_{to}} \\end{aligned}`,
-    explanation: 'Each row of the results table divides the SI value by that unit’s size in SI units.',
-  });
+  if (to && proportional(to)) {
+    steps.push({
+      title: `Convert from the SI unit to ${to.symbol}`,
+      formula: `\\begin{aligned}
+   x_{to} &= \\frac{x_{SI}}{f_{to}} = \\frac{${s(baseValue)}\\ ${tex(category.base)}}{${s(to.factor)}\\ ${tex(`${category.base}/${to.symbol}`)}} = \\mathbf{${s(fromBase(to, baseValue))}}\\ ${tex(to.symbol)}
+   \\end{aligned}`,
+      explanation: 'Each row of the results table divides the SI value by that unit’s size in SI units in the same way.',
+    });
+  }
+  else if (to) {
+    steps.push({
+      title: `Convert to ${to.symbol}`,
+      formula: `\\begin{aligned} x_{to} &= \\mathbf{${s(fromBase(to, baseValue))}}\\ ${tex(to.symbol)} \\end{aligned}`,
+      explanation: category.id === 'slope'
+        ? 'Percent grade = 100 tan θ; H:1V = 1/tan θ; V:1H = tan θ.'
+        : 'Offset scales: °C = K − 273.15, °F = 1.8 °C + 32.',
+    });
+  }
+  else {
+    steps.push({
+      title: 'Convert from the SI unit to each unit',
+      formula: `\\begin{aligned} x_{to} &= \\frac{x_{SI}}{f_{to}} \\end{aligned}`,
+      explanation: 'Each row of the results table divides the SI value by that unit’s size in SI units.',
+    });
+  }
   const related = [];
   if (category.id === 'density') {
     const gamma = baseValue * G0;
@@ -1196,54 +1274,84 @@ const QUICK_REFERENCE = [
    Page logic
    ========================================================================== */
 const PRESETS = [
-  { category: 'pressure', from: 'tsf', value: 2, sig: 5 },
-  { category: 'unitweight', from: 'pcf', value: 120, sig: 5 },
-  { category: 'conductivity', from: 'cms', value: 1e-5, sig: 4 },
-  { category: 'slope', from: 'hv', value: 2, sig: 4 },
+  { category: 'pressure', units: ['tsf', 'kPa'], text: '2', sig: 5 },
+  { category: 'unitweight', units: ['pcf', 'kNm3'], text: '120', sig: 5 },
+  { category: 'conductivity', units: ['cms', 'ms'], text: '1e-5', sig: 4 },
+  { category: 'slope', units: ['hv', 'deg'], text: '2', sig: 4 },
 ];
 
 const $ = (id) => document.getElementById(id);
 let currentCategory = 'pressure';
+// The box typed in last is the source: its text stays as typed and the other box shows the converted value.
+let source = 0;
 
 const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // "3.528 × 10^-6" with real superscripts
 const sup = (text) => escapeHtml(text).replace(/ × 10\^(-?\d+)/g, ' × 10<sup>$1</sup>');
 
-function selectCategory(id, fromId) {
+function selectCategory(id, units) {
   currentCategory = id;
   const cat = getCategory(id);
+  const pair = units ?? defaultPair(id);
   document.querySelectorAll('#categoryBar .tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.cat === id));
-  $('fromUnit').innerHTML = cat.units.map((u) => `<option value="${u.id}">${escapeHtml(u.symbol)}: ${escapeHtml(u.label)}</option>`).join('');
-  $('fromUnit').value = fromId ?? cat.units[0].id;
-  $('categoryNote').textContent = cat.note ?? '';
+  const options = cat.units.map((u) => `<option value="${u.id}">${escapeHtml(u.symbol)}: ${escapeHtml(u.label)}</option>`).join('');
+  [0, 1].forEach((s) => {
+    $('unit' + s).innerHTML = options;
+    $('unit' + s).value = pair[s];
+  });
+  $('categoryNote').textContent = `Type in either box to convert both ways.${cat.note ? ' ' + cat.note : ''}`;
+  update();
+}
+
+function swapSides() {
+  const [u0, u1] = [$('unit0').value, $('unit1').value];
+  const [v0, v1] = [$('value0').value, $('value1').value];
+  $('unit0').value = u1;
+  $('unit1').value = u0;
+  $('value0').value = v1;
+  $('value1').value = v0;
+  source = 1 - source;
   update();
 }
 
 function update() {
   const msg = $('formMsg');
   msg.textContent = '';
-  const raw = $('value').value.trim();
-  if (raw === '') {
+  const target = 1 - source;
+  $('value' + source).classList.add('source');
+  $('value' + target).classList.remove('source');
+  $('value' + source).placeholder = 'e.g., 100';
+  $('value' + target).placeholder = '';
+  const raw = $('value' + source).value;
+  const fromId = $('unit' + source).value;
+  const toId = $('unit' + target).value;
+  const hide = () => {
+    $('value' + target).value = '';
     $('resultsArea').classList.add('hidden');
-    return;
+  };
+  if (raw.trim() === '') return hide();
+  const value = parseValue(raw);
+  if (value === undefined) {
+    msg.textContent = 'Enter a number, for example 100, 2.5 or 1e-5.';
+    return hide();
   }
   const sig = +$('sig').value;
   let r;
   try {
-    r = convertAll(parseFloat(raw), currentCategory, $('fromUnit').value, sig);
+    r = convertAll(value, currentCategory, fromId, sig, toId);
   } catch (e) {
     msg.textContent = e.message;
-    $('resultsArea').classList.add('hidden');
-    return;
+    return hide();
   }
+  $('value' + target).value = plainValue(convert(value, currentCategory, fromId, toId), sig);
   $('related').innerHTML = r.related.map((x) => `<p><strong>${escapeHtml(x.label)}:</strong> ${sup(x.value)}</p>`).join('');
   $('related').classList.toggle('hidden', r.related.length === 0);
-  $('valueHead').innerHTML = `${sup(formatValue(parseFloat(raw), sig))} ${escapeHtml(r.from.symbol)} =`;
+  $('valueHead').innerHTML = `${sup(formatValue(value, sig))} ${escapeHtml(r.from.symbol)} =`;
   $('perHead').innerHTML = `1 ${escapeHtml(r.from.symbol)} =`;
   $('resultsBody').innerHTML = r.rows
     .map((row) => {
       const copy = String(Number(row.value.toPrecision(sig)));
-      return `<tr class="${row.unit.id === r.from.id ? 'from-row' : ''}">
+      return `<tr class="${row.unit.id === fromId || row.unit.id === toId ? 'from-row' : ''}">
         <td><strong>${escapeHtml(row.unit.symbol)}</strong> <span class="unit-name">${escapeHtml(row.unit.label)}</span></td>
         <td class="num">${sup(formatValue(row.value, sig))}</td>
         <td class="num per-unit">${row.perUnit === null ? '—' : sup(formatValue(row.perUnit, sig))}</td>
@@ -1255,15 +1363,18 @@ function update() {
 }
 
 function loadPreset(p) {
-  $('value').value = p.value;
+  source = 0;
+  $('value0').value = p.text;
   $('sig').value = p.sig;
-  selectCategory(p.category, p.from);
+  selectCategory(p.category, p.units);
 }
 
 function clearAll() {
-  $('value').value = '';
+  source = 0;
+  $('value0').value = '';
+  $('value1').value = '';
   $('sig').value = '5';
-  selectCategory('pressure', 'kPa');
+  selectCategory('pressure');
 }
 
 $('categoryBar').innerHTML = UNIT_CATEGORIES.map((c) => `<button class="tab-btn" data-cat="${c.id}">${escapeHtml(c.label)}</button>`).join('');
@@ -1285,9 +1396,17 @@ $('resultsBody').addEventListener('click', async (e) => {
 });
 document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => loadPreset(PRESETS[+b.dataset.preset])));
 $('clearBtn').addEventListener('click', clearAll);
-['value', 'fromUnit', 'sig'].forEach((id) => $(id).addEventListener('input', update));
+[0, 1].forEach((s) => {
+  $('value' + s).addEventListener('input', () => {
+    source = s;
+    update();
+  });
+  $('unit' + s).addEventListener('change', update);
+});
+$('sig').addEventListener('change', update);
+$('swapBtn').addEventListener('click', swapSides);
 
-selectCategory('pressure', 'kPa');
+selectCategory('pressure');
 </script>
 
 </body>
