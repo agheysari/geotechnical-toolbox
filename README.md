@@ -12,6 +12,8 @@ engineers, civil engineering researchers, and geospatial analysts, developed by
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Calculators](https://img.shields.io/badge/Calculators-38-blue.svg)](https://github.com/agheysari/geotechnical-toolbox)
 
+<a href="https://buymeacoffee.com/agheysari"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="45"></a>
+
 ---
 
 ## ⚡ Key features
@@ -86,15 +88,6 @@ engineers, civil engineering researchers, and geospatial analysts, developed by
 >
 > The author assumes no liability for errors, omissions, or damages arising from the use or
 > interpretation of these calculators.
-
----
-
-## Support
-
-These tools are free and open-source. If they save you time on a project or in the classroom, you
-can buy me a coffee. Entirely optional, and never required to use anything here.
-
-<a href="https://buymeacoffee.com/agheysari"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="45"></a>
 
 ---
 
