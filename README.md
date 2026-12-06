@@ -92,8 +92,9 @@ engineers, civil engineering researchers, and geospatial analysts, developed by
 ## Support
 
 These tools are free and open-source. If they save you time on a project or in the classroom, you
-can [buy me a coffee](https://buymeacoffee.com/agheysari). Entirely optional, and never required
-to use anything here.
+can buy me a coffee. Entirely optional, and never required to use anything here.
+
+<a href="https://buymeacoffee.com/agheysari"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="45"></a>
 
 ---
 
